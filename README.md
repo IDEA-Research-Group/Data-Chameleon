@@ -80,9 +80,9 @@ root
  |    |-- element: integer (containsNull = true)
 ```
 
-This transformation has been implemented in a Scala object located at `es.us.idea.adt.Main`. It can be executed by following the following steps:
+This transformation has been implemented in a Scala object located at `es.us.idea.adt.data.chameleon.Main`. It can be executed by following the following steps:
 
-1 . Apache Spark 2.3.1 is required. If you don't have an Apache Spark cluster, you can execute this example by running it in your local machine. You can download Apache Spark from [here](https://spark.apache.org/downloads.html).
+1 . Apache Spark 3.5 for Scala 2.12 is required, with Java 8, 11 or 17. If you don't have an Apache Spark cluster, you can execute this example by running it in your local machine. You can download Apache Spark from [here](https://spark.apache.org/downloads.html).
 
 2. Clone this repository
 

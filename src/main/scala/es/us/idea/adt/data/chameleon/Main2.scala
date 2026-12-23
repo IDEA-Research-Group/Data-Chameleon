@@ -11,9 +11,10 @@ object Main2 {
     //  case Some(s) => execute(s)
     //  case _ => println("Error: No dataset path specified.")
     //}
-  }
 
-  execute("datasets/aircraft_dataset_anonymized.json")
+    // Not in the object body: with Scala 2.12 the Spark tasks would wait forever for the object to initialise
+    execute("datasets/aircraft_dataset_anonymized.json")
+  }
 
   def execute(datasetPath: String) = {
     val spark = SparkSession.builder()
