@@ -12,39 +12,31 @@
         <dependency>
             <groupId>org.scala-lang</groupId>
             <artifactId>scala-library</artifactId>
-            <version>2.11.12</version>
+            <version>2.12.18</version>
         </dependency>
         <dependency>
             <groupId>org.scala-lang</groupId>
             <artifactId>scala-reflect</artifactId>
-            <version>2.11.12</version>
+            <version>2.12.18</version>
         </dependency>
         <!-- https://mvnrepository.com/artifact/org.scala-lang/scala-compiler -->
         <dependency>
             <groupId>org.scala-lang</groupId>
             <artifactId>scala-compiler</artifactId>
-            <version>2.11.12</version>
+            <version>2.12.18</version>
         </dependency>
 
         <dependency>
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-core_2.11</artifactId>
-            <version>2.4.0</version>
+            <artifactId>spark-core_2.12</artifactId>
+            <version>3.5.8</version>
             <scope>compile</scope>
         </dependency>
 
         <dependency>
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-sql_2.11</artifactId>
-            <version>2.4.0</version>
-            <scope>compile</scope>
-        </dependency>
-
-        <!-- https://mvnrepository.com/artifact/org.mongodb.spark/mongo-spark-connector -->
-        <dependency>
-            <groupId>org.mongodb.spark</groupId>
-            <artifactId>mongo-spark-connector_2.11</artifactId>
-            <version>2.3.1</version>
+            <artifactId>spark-sql_2.12</artifactId>
+            <version>3.5.8</version>
             <scope>compile</scope>
         </dependency>
 
@@ -109,6 +101,13 @@
         </dependency>
         -->
 
+        <!-- Spark 3.5.8 needs jackson-core 2.15 or later, but Maven resolves 2.14.3 through avro,
+             and reading JSON then fails with NoClassDefFoundError: StreamReadConstraints -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.18.13</version>
+        </dependency>
     </dependencies>
 
     <repositories>

@@ -3,6 +3,7 @@ package es.us.idea.adt.data.chameleon.spark
 import es.us.idea.adt.data.chameleon.{CreateStruct, CreateAttribute}
 import es.us.idea.adt.data.chameleon.dsl.CreateAttributeContainer
 import es.us.idea.adt.data.chameleon.spark.conversor.{SparkDataConversor, SparkTypeConversor}
+import org.apache.spark.sql.api.java.UDF1
 import org.apache.spark.sql.functions.{array, explode, struct, udf, col}
 import org.apache.spark.sql.{DataFrame, Row}
 
@@ -43,10 +44,13 @@ object implicits {
     val sparkResultSchema = SparkTypeConversor.chameleon2Spark(chameleonResultSchema)
 
     // This UDF applies the transformation on a Row object, setting the previous calculated schema
-    val dataMappingUdf = udf((row: Row) => {
-      val chameleonData = SparkDataConversor.spark2chameleon(row)
-      val transformed = transformations.applyTransformation(chameleonData)
-      SparkDataConversor.chameleon2spark(transformed, chameleonResultSchema)
+    // It is a Java UDF because Spark 3 rejects untyped Scala UDFs, and the result schema is only known at runtime
+    val dataMappingUdf = udf(new UDF1[Row, Any] {
+      override def call(row: Row): Any = {
+        val chameleonData = SparkDataConversor.spark2chameleon(row)
+        val transformed = transformations.applyTransformation(chameleonData)
+        SparkDataConversor.chameleon2spark(transformed, chameleonResultSchema)
+      }
     },
       sparkResultSchema
     )
