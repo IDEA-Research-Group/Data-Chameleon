@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the paper below.
+title: Data Chameleon
+type: software
+authors:
+- family-names: Valencia-Parra
+  given-names: Álvaro
+- family-names: Varela-Vaca
+  given-names: Ángel Jesús
+- family-names: Gómez-López
+  given-names: María Teresa
+- family-names: Ceravolo
+  given-names: Paolo
+repository-code: https://github.com/IDEA-Research-Group/Data-Chameleon
+preferred-citation:
+  type: conference-paper
+  title: 'CHAMALEON: Framework to improve Data Wrangling with Complex Data'
+  authors:
+  - family-names: Valencia-Parra
+    given-names: Álvaro
+  - family-names: Varela-Vaca
+    given-names: Ángel Jesús
+  - family-names: Gómez-López
+    given-names: María Teresa
+  - family-names: Ceravolo
+    given-names: Paolo
+  collection-title: ICIS 2019 Proceedings
+  year: 2019
+  url: https://aisel.aisnet.org/icis2019/data_science/data_science/16/
